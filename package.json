@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "private": false,
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
