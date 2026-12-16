@@ -1,9 +1,6 @@
-import CurvedLoop from '@/app/components/CurvedLoop'
 import { SITE_ALIAS, SITE_DESCRIPTION, SITE_HANDLE, SITE_NAME, SITE_TITLE, SITE_URL, SOCIALS } from '@/constants/common'
 import { FEATURED_SKILLS } from '@/constants/skills'
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
-
-const skillsMarquee = FEATURED_SKILLS.join(' - ') + ' - '
 
 const socialLinks = [
   { href: SOCIALS.IG, label: 'Instagram', Icon: FaInstagram, rel: 'me noopener' },
@@ -42,47 +39,22 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <div className="relative flex min-h-full w-full flex-col items-center justify-center py-10">
-        <div className="relative flex w-full max-w-3xl flex-col items-center text-center">
-          <div className="relative inline-block">
-            <span
-              className="animate-fade-in-up mb-2 ml-[20%] block text-left text-xs font-bold uppercase tracking-[0.45em] opacity-50"
-              style={{ animationDelay: '0.1s' }}
-            >
-              I am
-            </span>
-            <h1 className="animate-fade-in-up relative block" style={{ animationDelay: '0.2s' }}>
-              <span className="block text-[calc(1.825rem+6.9vw)] font-bold leading-[0.85] tracking-tighter whitespace-nowrap">
-                Dede Ard
+      <div className="relative flex min-h-full w-full flex-col items-center justify-center">
+        <div className="relative flex flex-col items-center justify-center py-3">
+          <h1 className="relative">
+            <span className="grid grid-cols-2">
+              <span className="block text-center text-sm opacity-90">I AM</span>
+            </span>{' '}
+            <span className="z-10 block text-[calc(1.825rem+6.9vw)] font-bold leading-none">Dede Ard</span>{' '}
+            <span className="grid grid-cols-2 justify-items-end">
+              <span className="block"></span>
+              <span className="block text-sm opacity-90">
+                A FULL STACK
+                <br /> WEB DEVELOPER
               </span>
-            </h1>
-          </div>
-
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <div className="mt-6 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] opacity-70 md:gap-4 md:text-xs">
-              <span aria-hidden className="hidden h-px w-6 bg-current opacity-30 sm:block md:w-10" />
-              <span>Full-Stack Web Dev</span>
-              <span aria-hidden className="h-3 w-px bg-current opacity-30" />
-              <span>Founder of Cirsqu</span>
-              <span aria-hidden className="hidden h-px w-6 bg-current opacity-30 sm:block md:w-10" />
-            </div>
-          </div>
-
-          <p
-            className="animate-fade-in-up mt-7 max-w-xl text-base font-normal leading-8 text-black/95 [font-family:ui-sans-serif,system-ui,sans-serif] md:text-lg dark:text-white/75"
-            style={{ animationDelay: '0.4s' }}
-          >
-            {SITE_NAME}, also known as {SITE_ALIAS}, builds web products end to end, most recently AI-powered platforms with real-time job
-            tracking, visual workflow editors, and 3D previews.
-          </p>
-
-          <div className="animate-fade-in-up mt-6 w-full" style={{ animationDelay: '0.5s' }}>
-            <div className="w-full opacity-80">
-              <CurvedLoop marqueeText={skillsMarquee} speed={0.6} curveAmount={90} />
-            </div>
-          </div>
-
-          <div className="animate-fade-in-up mt-10 flex items-center gap-4" style={{ animationDelay: '0.6s' }}>
+            </span>
+          </h1>
+          <div className="mt-10 flex md:mt-12">
             {socialLinks.map(({ href, label, Icon, rel }) => (
               <a
                 key={label}
@@ -90,20 +62,12 @@ export default function HomePage() {
                 aria-label={label}
                 target="_blank"
                 rel={rel}
-                className="cursor-target p-3 text-black/40 transition-colors duration-300 hover:text-black dark:text-white/40 dark:hover:text-white"
+                className="cursor-target mx-2 block p-2 opacity-80 hover:opacity-95"
               >
                 <Icon size={20} />
               </a>
             ))}
           </div>
-
-          <span className="animate-fade-in fixed left-1/2 top-[10%] z-50 inline-flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-black/10 bg-white/40 py-2 pl-3 pr-4 text-[11px] font-bold uppercase tracking-[0.2em] text-black/70 backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:text-white/70">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Available for work
-          </span>
         </div>
       </div>
     </>

@@ -36,7 +36,7 @@ export default function ContactPage() {
               </span>
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-black/40 dark:text-white/40">Location</h2>
-                <p className="mt-1 text-sm leading-6 text-black/70 dark:text-white/70">Bali, Indonesia — 80361</p>
+                <p className="mt-1 select-text text-sm leading-6 text-black/70 dark:text-white/70">Bali, Indonesia — 80361</p>
               </div>
             </div>
 
@@ -46,7 +46,7 @@ export default function ContactPage() {
               </span>
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-black/40 dark:text-white/40">Email</h2>
-                <p className="mt-1 flex flex-col text-sm leading-6 text-black/70 dark:text-white/70">
+                <p className="mt-1 flex select-text flex-col text-sm leading-6 text-black/70 dark:text-white/70">
                   <a href="mailto:me@dedeard.my.id" rel="noopener" className={linkClass}>
                     me@dedeard.my.id
                   </a>
@@ -63,7 +63,7 @@ export default function ContactPage() {
               </span>
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-black/40 dark:text-white/40">Phone</h2>
-                <p className="mt-1 flex flex-col text-sm leading-6 text-black/70 dark:text-white/70">
+                <p className="mt-1 flex select-text flex-col text-sm leading-6 text-black/70 dark:text-white/70">
                   <a href="tel:+6281343912883" target="_blank" rel="noopener" className={linkClass}>
                     Call · +62 813-4391-2883
                   </a>

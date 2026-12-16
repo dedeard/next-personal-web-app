@@ -7,6 +7,8 @@ import { BAND_RANGES, BASE_VERT, Band, EFFECTS, EffectConfig, FRAGMENTS, Fragmen
 interface AudioDistortionBackgroundProps {
   /** 0 = off (idle, static image shows). 1..8 = active effect. */
   effectIndex: number
+  /** Music volume, 0..1. Applied after the analyser so the visuals react the same at any volume. */
+  volume: number
   imageSrc: string
 }
 
@@ -91,7 +93,7 @@ function bandEnergy(freq: Uint8Array, sampleRate: number, band: Band): number {
   return sum / (hiBin - loBin + 1)
 }
 
-const AudioDistortionBackground: React.FC<AudioDistortionBackgroundProps> = ({ effectIndex, imageSrc }) => {
+const AudioDistortionBackground: React.FC<AudioDistortionBackgroundProps> = ({ effectIndex, volume, imageSrc }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   const glRef = useRef<WebGLRenderingContext | null>(null)
@@ -107,6 +109,8 @@ const AudioDistortionBackground: React.FC<AudioDistortionBackgroundProps> = ({ e
   const freqDataRef = useRef<Uint8Array<ArrayBuffer> | null>(null)
   const audioElRef = useRef<HTMLAudioElement | null>(null)
   const sourceRef = useRef<MediaElementAudioSourceNode | null>(null)
+  const gainRef = useRef<GainNode | null>(null)
+  const volumeRef = useRef(volume)
 
   const rafRef = useRef<number | null>(null)
   const frameCountRef = useRef(0)
@@ -196,10 +200,12 @@ const AudioDistortionBackground: React.FC<AudioDistortionBackgroundProps> = ({ e
       }
       sourceRef.current?.disconnect()
       analyserRef.current?.disconnect()
+      gainRef.current?.disconnect()
       const ctx = audioCtxRef.current
       if (ctx && ctx.state !== 'closed') void ctx.close()
       audioCtxRef.current = null
       analyserRef.current = null
+      gainRef.current = null
       sourceRef.current = null
     }
     // imageSrc is stable (imported asset); intentionally run once.
@@ -222,12 +228,17 @@ const AudioDistortionBackground: React.FC<AudioDistortionBackgroundProps> = ({ e
     const analyser = ctx.createAnalyser()
     analyser.fftSize = 1024
     analyser.smoothingTimeConstant = 0.8
+    // The analyser comes before the gain, so the visuals react the same at any volume.
+    const gain = ctx.createGain()
+    gain.gain.value = volumeRef.current
     source.connect(analyser)
-    analyser.connect(ctx.destination)
+    analyser.connect(gain)
+    gain.connect(ctx.destination)
 
     audioCtxRef.current = ctx
     audioElRef.current = audioEl
     sourceRef.current = source
+    gainRef.current = gain
     analyserRef.current = analyser
     freqDataRef.current = new Uint8Array(analyser.frequencyBinCount)
   }
@@ -313,6 +324,14 @@ const AudioDistortionBackground: React.FC<AudioDistortionBackgroundProps> = ({ e
 
     rafRef.current = requestAnimationFrame(renderFrame)
   }
+
+  // Follow volume changes with a short ramp so dragging the slider doesn't click.
+  useEffect(() => {
+    volumeRef.current = volume
+    const gain = gainRef.current
+    const ctx = audioCtxRef.current
+    if (gain && ctx) gain.gain.setTargetAtTime(volume, ctx.currentTime, 0.03)
+  }, [volume])
 
   // React to effect changes: activate, switch, or deactivate.
   useEffect(() => {
